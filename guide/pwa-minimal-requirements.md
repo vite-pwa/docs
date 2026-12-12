@@ -43,7 +43,6 @@ Your application [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web
 - a name
 - a short description
 - a description
-- a `theme_color`: **must match** the configured one on `Entry Point theme-color`
 - an icon with `192x192` size
 - an icon with `512x512` size
 
