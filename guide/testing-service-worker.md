@@ -35,3 +35,23 @@ Check `playwright.config.ts` in the root folder and the `client-test` folder in 
 You have a `test` script in each example `package.json` file to run build and in-browser tests.
 
 In this case, we also need to start a server to run the tests, check `webServer` in `playwright.config.ts`.
+
+### Check first visits and offline reloads separately
+
+Use a production build and start with a fresh Chromium profile. A separate local
+profile works for a local preview. For a publicly reachable HTTPS deployment,
+you can also open the URL in a disposable [browser sandbox](https://cloudbrowser.tv/browser-sandbox).
+
+1. Open the page online. In DevTools, check **Application → Service Workers**
+   and wait for the worker to activate. If the page is still uncontrolled, reload
+   online once and check that `navigator.serviceWorker.controller` is set.
+2. In the tab's **Network** panel, switch to **Offline** and reload. Check for
+   the expected page content and confirm the document response was served by
+   the service worker. In Playwright, use `context.setOffline(true)` and check
+   `response.fromServiceWorker()` on the reload response.
+3. If first-visit behavior matters, try the same URL with a second, fresh context
+   set to offline before navigating. This checks what happens before a worker
+   or its cache exists. Reusing the first context exercises the warmed path.
+
+If the worker stays in the installing state or becomes redundant, check its
+console for precache errors before interpreting the offline result.
