@@ -20,7 +20,7 @@ const dimension = computed(() => 'teamMember' in props.member ? '96' : '64')
   <article class="VPTeamMembersItem" :class="[size]">
     <div class="profile">
       <figure class="avatar">
-        <img class="avatar-img" :width="dimension" :height="dimension" :src="member.avatar" :alt="member.name">
+        <img class="avatar-img" loading="lazy" :width="dimension" :height="dimension" :src="member.avatar" :alt="member.name">
       </figure>
       <div class="data">
         <h1 class="name">
