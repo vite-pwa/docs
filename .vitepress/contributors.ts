@@ -44,9 +44,9 @@ const plainTeamMembers = [
     youtube: 'antfu',
     discord: 'https://chat.antfu.me',
     sponsor: 'https://github.com/sponsors/antfu',
-    title: 'A fanatical open sourceror, working',
-    org: 'NuxtLabs',
-    orgLink: 'https://nuxtlabs.com/',
+    title: 'A fanatical open sourceror',
+    org: 'Vercel',
+    orgLink: 'https://vercel.com/',
     desc: 'Core team member of Vite & Vue',
   },
   {
@@ -56,7 +56,7 @@ const plainTeamMembers = [
     webtools: 'userquin',
     bluesky: 'userquin.bsky.social',
     title: 'A fullstack and android developer',
-    desc: 'Vite\'s fanatical follower',
+    desc: 'Vite\'s fanatical follower & Vue core team member',
   },
   {
     avatar: '/team-avatars/hannoeru.webp',
