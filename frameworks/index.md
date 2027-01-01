@@ -132,7 +132,7 @@ You need to show a ready to work offline message to the user with an OK button i
 When the user clicks the `OK` button, just hide the prompt shown on `onOfflineReady` method.
 
 ::: info
-`onOfflineReady` is only called once, when the service worker is installed for the first time. It will not be called again on later visits or when refreshing the page, so the `offlineReady` value exposed by the [custom virtual modules](#custom-vite-virtual-modules) will be `false` after a page refresh, even if the application can work offline.
+`onOfflineReady` is meant to signal that the service worker has been installed for the first time. Visiting or refreshing the page again will not call it, so the `offlineReady` value exposed by the [custom virtual modules](#custom-vite-virtual-modules) will be `false` after a page refresh, even if the application can work offline.
 :::
 
 ### Prompt For Update
